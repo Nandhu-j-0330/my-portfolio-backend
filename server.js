@@ -32,6 +32,12 @@ if (!uri.startsWith('mongodb')) {
 }
 
 console.log('✅ MONGO_URI length:', uri.length);
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "My Portfolio Backend API is running 🚀",
+  });
+});
 mongoose.connect(uri, {
   serverSelectionTimeoutMS: 15000,
 }).then(() => console.log('✅ MongoDB connected'))
